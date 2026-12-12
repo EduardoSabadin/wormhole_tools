@@ -1,5 +1,5 @@
 'use strict';
-/* Seção "Wormhole": o antigo eve-info-parser — tipo + Show Info → atributos, massa provável, roller e bookmark. */
+/* Seção "Wormhole": o antigo parser do wormhole_tools — tipo + Show Info → atributos, massa provável, roller e bookmark. */
 window.WHView = (() => {
   const { t, tr } = I18N;
   const esc = KB.esc;

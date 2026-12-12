@@ -1,27 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wormhole Parser</title>
-    <link rel="stylesheet" href="src/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVE Translator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <h1>Wormhole Parser</h1>
-    <p>Enter the wormhole infos:</p>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
 
-    <input list="wormholeTypes" id="wormholeName" placeholder="Enter Wormhole Type (Ex: K162)" />
-    <datalist id="wormholeTypes">
+  <header class="top">
+    <div class="radar" aria-hidden="true"><span></span></div>
+    <h1>EVE <span>//</span> TRANSLATOR</h1>
+    <nav class="tabs" data-i18n-aria="sections">
+      <a href="#translate" data-view="translate" data-i18n="tabTranslate"></a>
+      <a href="#wormhole" data-view="wormhole" data-i18n="tabWormhole"></a>
+      <a href="roller.html" data-i18n="tabRoller"></a>
+    </nav>
+    <div class="toolbar">
+      <span class="tb-translate">
+        <button id="paste-btn" class="primary paste-btn"><kbd>Ctrl</kbd><kbd>V</kbd><span data-i18n="paste"></span></button>
+        <label class="myship">
+          <span data-i18n="myShip"></span>
+          <input id="myship" list="shiplist" autocomplete="off" spellcheck="false" data-i18n-ph="myShipPh">
+          <datalist id="shiplist"></datalist>
+        </label>
+        <div class="seg" role="group" data-i18n-aria="modeLabel">
+          <button data-mode="auto" class="on" data-i18n="auto"></button>
+          <button data-mode="detail" data-i18n="detail"></button>
+          <button data-mode="compact" data-i18n="compact"></button>
+        </div>
+        <select id="examples" data-i18n-aria="examples">
+          <option value="" data-i18n="examples"></option>
+          <option value="probe" data-i18n="exProbe"></option>
+          <option value="dscan" data-i18n="exDscan"></option>
+          <option value="wh" data-i18n="exWh"></option>
+        </select>
+        <button id="clear" class="ghost" data-i18n="clear"></button>
+      </span>
+      <button id="fside-toggle" class="fside-toggle" data-i18n-title="fsideToggle">FSIDE BM</button>
+      <div class="seg lang" role="group" data-i18n-aria="langLabel">
+        <button data-lang="en">EN</button>
+        <button data-lang="pt">PT</button>
+      </div>
+    </div>
+  </header>
 
-    </datalist>
-    <textarea id="description" placeholder="Paste the wormhole description here..."></textarea>
-    <button onclick="parseDescription()">Parse Description</button>
+  <main>
+    <!-- ===== Tradutor ===== -->
+    <div id="view-translate" class="view">
+      <section id="history" class="history" hidden>
+        <span class="label" data-i18n="recent"></span>
+        <div id="history-strip" class="history-strip"></div>
+        <button id="history-all" class="ghost history-all"></button>
+      </section>
 
-    <div class="result" id="result"></div>
+      <section id="hero" class="hero">
+        <div class="keys" aria-hidden="true"><kbd>Ctrl</kbd><span>+</span><kbd>V</kbd></div>
+        <h2 data-i18n="heroTitle"></h2>
+        <p data-i18n="heroSub"></p>
+      </section>
 
-    <script src="src/scripts.js"></script>
+      <section id="summary" class="summary" hidden></section>
+      <div id="wh-hint" class="alert lvl-special wh-hint" hidden></div>
+      <section id="fside-t" class="fside" hidden></section>
+
+      <section id="stage" class="stage" hidden>
+        <svg id="overlay" aria-hidden="true"></svg>
+        <div id="bands" class="bands"></div>
+      </section>
+    </div>
+
+    <!-- ===== Wormhole (antigo eve-info-parser) ===== -->
+    <div id="view-wormhole" class="view" hidden>
+      <section class="wh-form">
+        <div class="wh-intro">
+          <h2 data-i18n="whTitle"></h2>
+          <p class="dim" data-i18n="whSub"></p>
+        </div>
+        <div id="wh-readout" class="wh-readout"></div>
+        <div class="wh-actions">
+          <button id="wh-example" class="ghost" data-i18n="whExample"></button>
+          <button id="wh-clear" class="ghost" data-i18n="clear"></button>
+          <span id="wh-note" class="wh-note lvl-warn" hidden></span>
+          <span class="dim wh-tip" data-i18n="whTip"></span>
+        </div>
+      </section>
+      <section id="wh-result" class="wh-result"></section>
+      <section id="fside-w" class="fside" hidden></section>
+      <p class="credit dim" data-i18n-html="whCredit"></p>
+    </div>
+  </main>
+
+  <dialog id="history-modal" class="modal">
+    <div class="modal-head">
+      <h3 data-i18n="historyTitle"></h3>
+      <input id="history-filter" type="search" autocomplete="off" data-i18n-ph="filter">
+      <button id="history-clear" class="ghost danger-btn" data-i18n="clearAll"></button>
+      <button id="history-close" class="ghost icon-btn" data-i18n-aria="close">✕</button>
+    </div>
+    <ul id="history-list" class="history-list"></ul>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/kb.js"></script>
+  <script src="js/wiki-parse.js"></script>
+  <script src="js/kb-wiki.js"></script>
+  <script src="js/wiki.js"></script>
+  <script src="js/kb-types.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/ships.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/wormholes.js"></script>
+  <script src="js/fside.js"></script>
+  <script src="js/whview.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

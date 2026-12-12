@@ -24,7 +24,7 @@ function addShip() {
     div.className = 'ship-container';
     div.innerHTML = `
     <button class="remove-ship" onclick="removeShip(${shipId})">-</button>
-    <input type="text" id="name${shipId}" value="Ship ${shipId + 1}" style="width: 120px;">
+    <input type="text" id="name${shipId}" value="Ship ${shipId + 1}" style="width: 130px;">
     <span>Light:</span>
     <input type="number" id="light${shipId}" value="200000" style="width: 100px;">
     <span>Heavy:</span>
@@ -320,7 +320,7 @@ function logRoll(shipName, mass, arrow, type) {
     let typeText = type === 'light' ? 'Light' :
         type === 'heavy' ? 'Heavy' : 'Other';
     typeCol.textContent = `${typeText} ${arrow}`;
-    typeCol.style.color = arrow === 'Out' ? '#f44336' : '#4caf50';
+    typeCol.style.color = arrow === 'Out' ? 'var(--danger)' : 'var(--ok)';
 
     row.appendChild(nameCol);
     row.appendChild(massCol);

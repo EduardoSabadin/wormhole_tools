@@ -1,54 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wormhole Rolling Tracker</title>
-    <link rel="stylesheet" href="src/roller_styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roller · EVE Translator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/roller.css">
 </head>
-
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="radar" aria-hidden="true"><span></span></div>
+    <h1>EVE <span>//</span> TRANSLATOR</h1>
+    <nav class="tabs" aria-label="Sections">
+      <a href="index.html#translate">Translator</a>
+      <a href="index.html#wormhole">Wormhole</a>
+      <a href="roller.html" class="on">Roller</a>
+    </nav>
+  </header>
+
+  <main>
     <div class="container">
-        <div id="log">
-            <h3>Roll Log</h3>
-            <div id="logList"></div>
+      <aside id="log">
+        <h3 class="label">Roll log</h3>
+        <div id="logList"></div>
+      </aside>
+      <div class="main-content">
+        <h2 class="roller-title">Wormhole rolling tracker</h2>
+
+        <div class="roller-top">
+          <label class="fs-f"><span>Estimated initial mass (t)</span><input type="number" id="whMass" value="2000000"></label>
+          <button onclick="addShip()">+ Add ship</button>
+          <button class="ghost" onclick="softReset()">Reset</button>
         </div>
-        <div class="main-content">
-            <h1>Wormhole Rolling Tracker</h1>
 
-            <div>
-                <label>Estimated Initial Mass:</label>
-                <input type="number" id="whMass" value="2000000">
-                <button onclick="addShip()">Add Ship</button>
-                <button onclick="softReset()">Reset</button>
-            </div>
+        <div id="ships"></div>
 
-            <div id="ships"></div>
-
-            <h3>Estimated Rolls to Collapse:</h3>
-            <div class="bar-wrapper">
-                <div class="bar-container">
-                    <div id="segments"></div>
-                    <div id="stageMarkerContainer"></div>
-                </div>
-                <div class="marker-labels">
-                    <span class="marker-label">100%</span>
-                    <span class="marker-label">50%</span>
-                    <span class="marker-label">10%</span>
-                </div>
-            </div>
-
-            <button id="stage2Button" onclick="activateStage2()">Stage 2 Reached</button>
-            <button id="stage3Button" onclick="activateStage3()">Stage 3 Reached</button>
-
-            <p>Remaining Mass: <span id="remainingMass">2000000</span> | Total Rolled: <span id="totalMass">0</span></p>
-
-            <div id="finalMessage"></div>
+        <h3 class="label">Estimated rolls to collapse</h3>
+        <div class="bar-wrapper">
+          <div class="bar-container">
+            <div id="segments"></div>
+            <div id="stageMarkerContainer"></div>
+          </div>
         </div>
+
+        <div class="roller-top">
+          <button id="stage2Button" onclick="activateStage2()">Stage 2 reached (&lt; 50%)</button>
+          <button id="stage3Button" onclick="activateStage3()">Stage 3 reached (&lt; 10%)</button>
+        </div>
+
+        <p class="roller-status">Remaining mass: <b id="remainingMass">2000000</b> t <span class="dim">|</span> Total rolled: <b id="totalMass">0</b> t</p>
+
+        <div id="finalMessage"></div>
+      </div>
     </div>
+  </main>
 
-    <script src="src/roller_scripts.js"></script>
+  <script src="js/roller.js"></script>
 </body>
-
 </html>

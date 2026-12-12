@@ -253,7 +253,7 @@
     $('view-wormhole').hidden = v !== 'wormhole';
     document.querySelector('.tb-translate').hidden = v !== 'translate';
     document.querySelectorAll('[data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === v));
-    document.title = v === 'wormhole' ? 'Wormhole · EVE Translator' : 'EVE Translator';
+    document.title = v === 'wormhole' ? 'Wormhole · Wormhole Tools' : 'Translator · Wormhole Tools';
     if (changed) refreshView();
     if (v === 'translate') Renderer.relayout();
   }

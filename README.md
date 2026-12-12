@@ -1,4 +1,4 @@
-# Wormhole Tools — EVE Translator
+# Wormhole Tools
 
 Live: https://eduardosabadin.github.io/wormhole_tools/  (repo formerly `eve-info-parser`)
 Static web app for EVE Online players. Open `index.html` in a browser (or serve the folder) — no build step.
